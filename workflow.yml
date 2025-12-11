@@ -1,0 +1,32 @@
+name: Code Quality Check
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  lint_and_validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v3
+
+      - name: Validate YAML files
+        run: |
+          echo "Checking YAML syntax..."
+          yamllint . || echo "No YAML files or yamllint not installed"
+
+      - name: Check if README exists
+        run: |
+          if [ -f "README.md" ]; then
+            echo "README.md found!"
+          else
+            echo "README.md is missing!"
+            exit 1
+          fi
+
+      - name: Count lines of code
+        run: |
+          echo "Total lines of code in project:"
+          find . -name "*.js" -o -name "*.ts" -o -name "*.md" | xargs wc -l
