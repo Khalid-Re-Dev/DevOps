@@ -1,5 +1,5 @@
 name: Code Quality Check
-
+# test actions to check if the workflow is working
 on:
   pull_request:
     branches: [ "main" ]
