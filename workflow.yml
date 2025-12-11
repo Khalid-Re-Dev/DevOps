@@ -1,5 +1,5 @@
 name: Code Quality Check
-# test actions for github actions
+# test actions
 on:
   pull_request:
     branches: [ "main" ]
